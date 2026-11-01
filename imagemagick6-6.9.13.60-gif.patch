@@ -1,0 +1,19 @@
+--- a/coders/gif.c
++++ b/coders/gif.c
+@@ -676,7 +676,7 @@
+     indexes=GetVirtualIndexQueue(image);
+     if (y == 0)
+       {
+-        waiting_code=(short) (((size_t) (*indexes)) && 0xff);
++        waiting_code=(short) (((size_t) (*indexes)) & 0xff);
+         p++;
+       }
+     for (x=(ssize_t) (y == 0 ? 1 : 0); x < (ssize_t) image->columns; x++)
+@@ -1238,6 +1238,7 @@
+                               "MaximumProfilesExceeded");
+                           }
+                         remaining_profiles--;
++                        SetStringInfoName(profile,name);
+                         if (profiles == (LinkedListInfo *) NULL)
+                           profiles=NewLinkedList(0);
+                         (void) AppendValueToLinkedList(profiles,profile);
