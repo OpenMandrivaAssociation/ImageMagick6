@@ -29,7 +29,7 @@
 
 Summary:	An X application for displaying and manipulating images
 Name:		imagemagick6
-Version:	6.9.13.59
+Version:	6.9.13.60
 Release:	1
 License:	BSD-like
 Group:		Graphics
