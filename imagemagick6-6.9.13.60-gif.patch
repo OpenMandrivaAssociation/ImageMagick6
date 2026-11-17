@@ -9,11 +9,3 @@
          p++;
        }
      for (x=(ssize_t) (y == 0 ? 1 : 0); x < (ssize_t) image->columns; x++)
-@@ -1238,6 +1238,7 @@
-                               "MaximumProfilesExceeded");
-                           }
-                         remaining_profiles--;
-+                        SetStringInfoName(profile,name);
-                         if (profiles == (LinkedListInfo *) NULL)
-                           profiles=NewLinkedList(0);
-                         (void) AppendValueToLinkedList(profiles,profile);
