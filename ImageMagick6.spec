@@ -29,7 +29,7 @@
 
 Summary:	An X application for displaying and manipulating images
 Name:		imagemagick6
-Version:	6.9.13.61
+Version:	6.9.13.62
 Release:	1
 License:	BSD-like
 Group:		Graphics
@@ -52,10 +52,6 @@ Patch19:	ImageMagick-libpath.diff
 # OpenCL already uses libc dlopen; close with dlclose (not lt_dlclose) and
 # prefer the runtime soname (libOpenCL.so is only in -devel).
 Patch21:	imagemagick6-opencl-dlopen.patch
-# 6.9.13-60 names a GIF application-extension profile only in a local
-# buffer, then SetImageProfile copies a NULL name. wizard: embeds an
-# ICC profile and aborts. The encoder mask used && instead of &.
-Patch22:	imagemagick6-6.9.13.60-gif.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake
