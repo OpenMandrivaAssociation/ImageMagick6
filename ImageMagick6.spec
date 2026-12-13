@@ -25,7 +25,9 @@
 %define libMagickpp %mklibname Magick++ %{api}.%{qlev} %{cppmajor}
 %define libMagickCore %mklibname MagickCore %{api}.%{qlev} %{major}
 %define libMagickWand %mklibname MagickWand %{api}.%{qlev} %{major}
-%define devname %mklibname magick -d
+# ImageMagick 7 owns the unversioned libmagick-devel name. Extra tests
+# reject this build when that name is older than the ImageMagick 7 package.
+%define devname %mklibname magick %{api} -d
 
 Summary:	An X application for displaying and manipulating images
 Name:		imagemagick6
@@ -141,6 +143,8 @@ Requires:	%{libMagickpp} = %{version}-%{release}
 Requires:	%{libMagickCore} = %{version}-%{release}
 Requires:	%{libMagickWand} = %{version}-%{release}
 Provides:	%{name}-devel = %{version}-%{release}
+# Drop only the ImageMagick 6 package that used ImageMagick 7's name.
+Obsoletes:	%{_lib}magick-devel < %{version}-%{release}
 
 %description -n	%{devname}
 If you want to create applications that will use ImageMagick code or APIs,
@@ -150,14 +154,16 @@ packages aren't necessary if you simply want to use ImageMagick, however.
 ImageMagick-devel is an addition to ImageMagick which includes development
 libraries and header files necessary to develop applications.
 
-%package -n	perl-Image-Magick
+%package -n	perl-Image-Magick6
 Summary:	Libraries and modules for access to ImageMagick from perl
 Group:		Development/Perl
 Requires:	%{name} = %{version}
 Requires:	graphviz
 Requires:	libwmf
+# Drop only the ImageMagick 6 package that used ImageMagick 7's name.
+Obsoletes:	perl-Image-Magick < %{version}-%{release}
 
-%description -n	perl-Image-Magick
+%description -n	perl-Image-Magick6
 This is the ImageMagick perl support package. It includes perl modules and
 support files for access to ImageMagick library from perl.
 
@@ -488,7 +494,7 @@ EOF
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/*.pc
 
-%files -n perl-Image-Magick
+%files -n perl-Image-Magick6
 %{perl_vendorarch}/Image
 %{perl_vendorarch}/auto/Image
 %doc %{_mandir}/man3*/*::*.3pm*
